@@ -1,0 +1,50 @@
+[
+  {
+    "id": "moscow",
+    "name": "Москва",
+    "country": "RU",
+    "lat": 55.7558,
+    "lon": 37.6173,
+    "owmQuery": "Moscow,RU"
+  },
+  {
+    "id": "spb",
+    "name": "Санкт-Петербург",
+    "country": "RU",
+    "lat": 59.9386,
+    "lon": 30.3141,
+    "owmQuery": "Saint Petersburg,RU"
+  },
+  {
+    "id": "london",
+    "name": "Лондон",
+    "country": "GB",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "owmQuery": "London,GB"
+  },
+  {
+    "id": "berlin",
+    "name": "Берлин",
+    "country": "DE",
+    "lat": 52.52,
+    "lon": 13.405,
+    "owmQuery": "Berlin,DE"
+  },
+  {
+    "id": "newyork",
+    "name": "Нью-Йорк",
+    "country": "US",
+    "lat": 40.7128,
+    "lon": -74.006,
+    "owmQuery": "New York,US"
+  },
+  {
+    "id": "tokyo",
+    "name": "Токио",
+    "country": "JP",
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "owmQuery": "Tokyo,JP"
+  }
+]
