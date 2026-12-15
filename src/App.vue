@@ -1,8 +1,7 @@
 <template>
   <div id="app">
     <CityChips :cities="cities" @onGetCityData="onGetCityDataInApp" />
-    <WeatherCard />
-    <!-- {{ cities }} -->
+    <WeatherCard :weatherData="weatherDataCity" />
   </div>
 </template>
 
@@ -30,7 +29,6 @@ import WeatherCard from "./components/WeatherCard.vue"
           let data = await fetchWeather(city.lat, city.lon);
           if(!data) {
             throw Error("Город не найден");
-            return
           }
           console.log("App", data);
           this.weatherDataCity = data;
@@ -46,6 +44,7 @@ import WeatherCard from "./components/WeatherCard.vue"
 #app {
   display: flex;
   flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
   background-color: rgba(157, 131, 251, 0.518);
   width: 520px;
   height: 300px;
@@ -53,4 +52,4 @@ import WeatherCard from "./components/WeatherCard.vue"
 }
 </style>
 
-<!-- добавить карточку для вывода погоды, настроить запросы, и передачу запроса из карточки с кнопками -->
+<!-- добавить abortController -->
