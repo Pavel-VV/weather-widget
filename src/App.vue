@@ -1,38 +1,56 @@
 <template>
   <div id="app">
-    <CityChips :cities="cities" @onGetCityData="onGetCityDataInApp" />
+    <CityInput @onGetSearchCity="onGetSearchCityInApp" />
+    <CityChips :cities="cities" @onGetCityDataWeather="onGetCityDataWeatherInApp" />
     <WeatherCard :weatherData="weatherDataCity" />
   </div>
 </template>
 
 <script>
 import cities from "./data/cities.json";
-import { fetchWeather } from './services/weatherApi.js';
+import { fetchWeather, fetchCity } from './services/weatherApi.js';
 import CityChips from "./components/CityChips.vue";
-import WeatherCard from "./components/WeatherCard.vue"
+import WeatherCard from "./components/WeatherCard.vue";
+import CityInput from "./components/CityInput.vue";
   export default {
     name: "App",
     components: {
       CityChips,
       WeatherCard,
+      CityInput,
     },
     data: () => ({
       cities: cities,
       weatherDataCity: {},
     }),
     methods: {
-      onGetCityDataInApp(value) {
-        this.getCity(value);
+      onGetSearchCityInApp(city) {
+        console.log("in App", city);
+        this.getCity(city);
       },
       async getCity(city) {
         try{
-          let data = await fetchWeather(city.lat, city.lon);
+          let cityData = await fetchCity(city)
+          if(!cityData) {
+            throw new Error("Город не найден");
+          };
+          this.getCityWeather(cityData.latitude, cityData.longitude);
+        } catch(err) {
+          console.log(err);
+        }
+      },
+      onGetCityDataWeatherInApp(cityData) {
+        this.getCityWeather(cityData.lat, cityData.lon);
+      },
+      async getCityWeather(lat, lon) {
+        try{
+          let data = await fetchWeather(lat, lon);
           if(!data) {
-            throw Error("Город не найден");
+            throw new Error("Данные по городу не найдены");
           }
-          console.log("App", data);
+          // console.log("App", data);
           this.weatherDataCity = data;
-        } catch (err) {
+        } catch(err) {
           console.log(err);
         }
       },

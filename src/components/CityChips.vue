@@ -1,11 +1,19 @@
 <template>
   <div class="btn-wrap">
-    <button :data-id="[city.id]" class="btn" :class="{'btn-active': city.id == btnActive}" v-for="(city) in cities" :key="city.id" @click="getCityData(city, $event)">{{ city.name }}</button>
+    <button
+      :data-id="[city.id]"
+      class="btn"
+      :class="{'btn-active': city.id == btnActive}"
+      v-for="(city) in cities"
+      :key="city.id"
+      @click="getCityDataWeather(city, $event)"
+    >
+      {{ city.name }}
+    </button>
   </div>
 </template>
 
 <script>
-
 export default {
   name: "CityChips",
   props: {
@@ -18,10 +26,10 @@ export default {
     btnActive: "",
   }),
   methods: {
-    getCityData(city, e) {
+    getCityDataWeather(cityData, e) {
       const id = e.currentTarget.dataset.id;
       this.btnActive = id;
-      this.$emit("onGetCityData", city);
+      this.$emit("onGetCityDataWeather", cityData);
     },
   },
 }
