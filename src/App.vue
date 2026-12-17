@@ -2,7 +2,7 @@
   <div id="app">
     <CityInput @onGetSearchCity="onGetSearchCityInApp" />
     <CityChips :cities="cities" @onGetCityDataWeather="onGetCityDataWeatherInApp" />
-    <WeatherCard :weatherData="weatherDataCity" />
+    <WeatherCard :weatherData="weatherDataCity" :isLoading="isLoading" />
   </div>
 </template>
 
@@ -22,6 +22,7 @@ import CityInput from "./components/CityInput.vue";
     data: () => ({
       cities: cities,
       weatherDataCity: {},
+      isLoading: false,
     }),
     methods: {
       onGetSearchCityInApp(city) {
@@ -30,13 +31,17 @@ import CityInput from "./components/CityInput.vue";
       },
       async getCity(city) {
         try{
+          this.isLoading = true;
           let cityData = await fetchCity(city)
           if(!cityData) {
             throw new Error("Город не найден");
           };
-          this.getCityWeather(cityData.latitude, cityData.longitude);
+          console.log("ciyy", cityData)
+          await this.getCityWeather(cityData.latitude, cityData.longitude);
         } catch(err) {
           console.log(err);
+        } finally {
+          this.isLoading = false;
         }
       },
       onGetCityDataWeatherInApp(cityData) {
@@ -44,6 +49,8 @@ import CityInput from "./components/CityInput.vue";
       },
       async getCityWeather(lat, lon) {
         try{
+          this.isLoading = true;
+          this.weatherDataCity = {};
           let data = await fetchWeather(lat, lon);
           if(!data) {
             throw new Error("Данные по городу не найдены");
@@ -52,6 +59,8 @@ import CityInput from "./components/CityInput.vue";
           this.weatherDataCity = data;
         } catch(err) {
           console.log(err);
+        } finally {
+          this.isLoading = false;
         }
       },
     },

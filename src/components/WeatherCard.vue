@@ -1,14 +1,24 @@
 <template>
   <div class="card-wrap">
+    <div>{{ isLoading }}</div>
     <table>
       <caption>{{ `Данные о огоде: ${weatherData.timezone}` }}</caption>
       <thead>
         <tr>
-          <th v-for="(value, name, index) in tableStruct" :key="index">{{ value }}</th>
+          <th
+            v-for="(value, name, index) in tableStruct"
+            :key="index">
+              {{ value }}
+            </th>
         </tr>
       </thead>
       <tbody>
-        <td v-for="(value, name, index) in tableStruct" :key="index">{{ weatherData.current?.[name] || 'Нет данных' }}</td>
+        <td
+          :class="loaderClass"
+          v-for="(value, name, index) in tableStruct"
+          :key="index">
+            {{ weatherData.current?.[name] }}
+          </td>
       </tbody>
   </table>
   </div>
@@ -22,6 +32,10 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    isLoading: {
+      type: Boolean,
+      default: false,
+    }
   },
   data: () => ({
     tableStruct: {
@@ -32,6 +46,11 @@ export default {
       weather_code: "иконка",
     }
   }),
+  computed: {
+    loaderClass() {
+      return this.isLoading ? "preloader-data": "";
+    },
+  },
 }
 </script>
 
@@ -50,11 +69,24 @@ table {
 }
 
 th, td {
+  height: 30px;
   border: 1px  solid black;
   text-align: center;
   /* border-radius: 5px; */
   /* border-collapse: collapse; */
   /* width: 100px; */
+}
+
+@keyframes colorShift {
+  0% { background-color: #6bbaff; }
+  25% { background-color: #578cfe; }
+  50% { background-color: #7e48fb; }
+  75% { background-color: #3e1dd1; }
+  100% { background-color: #6bbaff; }
+}
+
+.preloader-data {
+ animation: colorShift 3s infinite linear;
 }
 </style>
 
