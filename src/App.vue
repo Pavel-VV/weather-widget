@@ -2,7 +2,7 @@
   <div id="app">
     <CityInput @onGetSearchCity="onGetSearchCityInApp" />
     <CityChips :cities="cities" @onGetCityDataWeather="onGetCityDataWeatherInApp" />
-    <WeatherCard :weatherData="weatherDataCity" :isLoading="isLoading" />
+    <WeatherCard :currentCityCard="currentCity" :weatherData="weatherDataCity" :isLoading="isLoading" />
   </div>
 </template>
 
@@ -23,6 +23,7 @@ import CityInput from "./components/CityInput.vue";
       cities: cities,
       weatherDataCity: {},
       isLoading: false,
+      currentCity: "",
     }),
     methods: {
       onGetSearchCityInApp(city) {
@@ -33,6 +34,7 @@ import CityInput from "./components/CityInput.vue";
         try{
           this.isLoading = true;
           let cityData = await fetchCity(city)
+          this.currentCity = cityData.name;
           if(!cityData) {
             throw new Error("Город не найден");
           };
@@ -45,6 +47,7 @@ import CityInput from "./components/CityInput.vue";
         }
       },
       onGetCityDataWeatherInApp(cityData) {
+        this.currentCity = cityData.name;
         this.getCityWeather(cityData.lat, cityData.lon);
       },
       async getCityWeather(lat, lon) {

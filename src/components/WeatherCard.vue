@@ -2,7 +2,7 @@
   <div class="card-wrap">
     <div>{{ isLoading }}</div>
     <table>
-      <caption>{{ `Данные о огоде: ${weatherData.timezone}` }}</caption>
+      <caption>{{ `Данные о огоде: ${ currentCityCard }` }}</caption>
       <thead>
         <tr>
           <th
@@ -35,6 +35,10 @@ export default {
     isLoading: {
       type: Boolean,
       default: false,
+    },
+    currentCityCard: {
+      type: String,
+      default: "",
     }
   },
   data: () => ({
