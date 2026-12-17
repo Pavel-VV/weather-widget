@@ -11,7 +11,6 @@
       />
       <button class="btn" @click="getSearchCity">Найти</button>
     </div>
-    <div>{{ citySearch }}</div>
   </div>
 </template>
 

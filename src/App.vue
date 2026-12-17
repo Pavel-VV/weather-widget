@@ -26,44 +26,56 @@ import CityInput from "./components/CityInput.vue";
       currentCity: "",
     }),
     methods: {
-      onGetSearchCityInApp(city) {
-        console.log("in App", city);
-        this.getCity(city);
-      },
-      async getCity(city) {
+      async onGetSearchCityInApp(city) {
         try{
           this.isLoading = true;
-          let cityData = await fetchCity(city)
+          this.weatherDataCity = {};
+
+          let cityData = await this.getCity(city);
           this.currentCity = cityData.name;
-          if(!cityData) {
-            throw new Error("Город не найден");
-          };
-          console.log("ciyy", cityData)
-          await this.getCityWeather(cityData.latitude, cityData.longitude);
+
+          let weatherData = await this.getCityWeather(cityData.latitude, cityData.longitude);
+          this.weatherDataCity = weatherData;
         } catch(err) {
           console.log(err);
         } finally {
           this.isLoading = false;
         }
       },
-      onGetCityDataWeatherInApp(cityData) {
-        this.currentCity = cityData.name;
-        this.getCityWeather(cityData.lat, cityData.lon);
-      },
-      async getCityWeather(lat, lon) {
+      async getCity(city) {
         try{
+          let cityData = await fetchCity(city)
+          if(!cityData) {
+            throw new Error("Город не найден");
+          };
+          return cityData;
+        } catch(err) {
+          console.log(err);
+        }
+      },
+      async onGetCityDataWeatherInApp(cityData) {
+        try {
           this.isLoading = true;
           this.weatherDataCity = {};
-          let data = await fetchWeather(lat, lon);
-          if(!data) {
-            throw new Error("Данные по городу не найдены");
-          }
-          // console.log("App", data);
-          this.weatherDataCity = data;
+          this.currentCity = cityData.name;
+
+          let weatherData = await this.getCityWeather(cityData.lat, cityData.lon);
+          this.weatherDataCity = weatherData;
         } catch(err) {
           console.log(err);
         } finally {
           this.isLoading = false;
+        }
+      },
+      async getCityWeather(lat, lon) {
+        try{
+          let data = await fetchWeather(lat, lon);
+          if(!data) {
+            throw new Error("Данные по городу не найдены");
+          }
+          return data
+        } catch(err) {
+          console.log(err);
         }
       },
     },
