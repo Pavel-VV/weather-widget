@@ -48,7 +48,7 @@ async function fetchWeather(lat, lon) {
     };
 
     let data = await response.json();
-    console.log("weatherApi", data);
+    // console.log("weatherApi", data);
     return data;
 
   } catch (err) {

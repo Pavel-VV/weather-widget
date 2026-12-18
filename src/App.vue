@@ -1,7 +1,7 @@
 <template>
   <div id="app">
     <CityInput @onGetSearchCity="onGetSearchCityInApp" />
-    <CityChips :cities="cities" @onGetCityDataWeather="onGetCityDataWeatherInApp" />
+    <CityChips :cities="cities" :cityIdFetch="citySearchId" @onGetCityDataWeather="onGetCityDataWeatherInApp" />
     <WeatherCard :currentCityCard="currentCity" :weatherData="weatherDataCity" :isLoading="isLoading" />
   </div>
 </template>
@@ -24,6 +24,7 @@ import CityInput from "./components/CityInput.vue";
       weatherDataCity: {},
       isLoading: false,
       currentCity: "",
+      citySearchId: null,
     }),
     methods: {
       async onGetSearchCityInApp(city) {
@@ -33,6 +34,9 @@ import CityInput from "./components/CityInput.vue";
 
           let cityData = await this.getCity(city);
           this.currentCity = cityData.name;
+
+          this.citySearchId = { id: cityData.id, timestamp: new Date() };
+          console.log("app", cityData.id)
 
           let weatherData = await this.getCityWeather(cityData.latitude, cityData.longitude);
           this.weatherDataCity = weatherData;

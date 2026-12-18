@@ -27,6 +27,7 @@ export default {
         return
       }
       this.$emit("onGetSearchCity", this.citySearch.trim());
+      this.citySearch = "";
     }
   },
 }

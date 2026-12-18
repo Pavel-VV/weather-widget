@@ -21,6 +21,10 @@ export default {
       type: Array,
       requered: true,
     },
+    cityIdFetch: {
+      type: Object,
+      default: ()=>({}),
+    }
   },
   data: () => ({
     btnActive: "",
@@ -31,6 +35,16 @@ export default {
       this.btnActive = id;
       this.$emit("onGetCityDataWeather", cityData);
     },
+    cityIdFetchUpdate(value) {
+      console.log("props", value)
+      this.btnActive = value.id;
+    }
+  },
+  watch: {
+    cityIdFetch: {
+      handler: "cityIdFetchUpdate",
+      deep: true
+    }
   },
 }
 </script>
