@@ -20,7 +20,7 @@ export default {
     cities: {
       type: Array,
       requered: true,
-    }
+    },
   },
   data: () => ({
     btnActive: "",

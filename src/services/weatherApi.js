@@ -28,7 +28,7 @@ let abort = false;
 
 async function fetchWeather(lat, lon) {
   try {
-    console.log(lat, lon);
+    // console.log(lat, lon);
     if(abort) {
       abortController.abort();
     }

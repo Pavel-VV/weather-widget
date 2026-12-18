@@ -36,10 +36,9 @@ import CityInput from "./components/CityInput.vue";
 
           let weatherData = await this.getCityWeather(cityData.latitude, cityData.longitude);
           this.weatherDataCity = weatherData;
+          this.isLoading = weatherData ? false : true;
         } catch(err) {
           console.log(err);
-        } finally {
-          this.isLoading = false;
         }
       },
       async getCity(city) {
@@ -61,10 +60,9 @@ import CityInput from "./components/CityInput.vue";
 
           let weatherData = await this.getCityWeather(cityData.lat, cityData.lon);
           this.weatherDataCity = weatherData;
+          this.isLoading = weatherData ? false : true;
         } catch(err) {
           console.log(err);
-        } finally {
-          this.isLoading = false;
         }
       },
       async getCityWeather(lat, lon) {
@@ -94,4 +92,3 @@ import CityInput from "./components/CityInput.vue";
 }
 </style>
 
-<!-- добавить abortController -->
