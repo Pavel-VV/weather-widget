@@ -35,8 +35,7 @@ import CityInput from "./components/CityInput.vue";
           let cityData = await this.getCity(city);
           this.currentCity = cityData.name;
 
-          this.citySearchId = { id: cityData.id, timestamp: new Date() };
-          // console.log("app", cityData.id)
+          this.citySearchId = cityData.id;
 
           let weatherData = await this.getCityWeather(cityData.latitude, cityData.longitude);
           this.weatherDataCity = weatherData;
@@ -64,6 +63,7 @@ import CityInput from "./components/CityInput.vue";
           this.isLoading = true;
           this.weatherDataCity = {};
           this.currentCity = cityData.name;
+          this.citySearchId = null;
 
           let weatherData = await this.getCityWeather(cityData.lat, cityData.lon);
           this.weatherDataCity = weatherData;

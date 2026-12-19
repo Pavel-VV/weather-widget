@@ -22,8 +22,8 @@ export default {
       requered: true,
     },
     cityIdFetch: {
-      type: Object,
-      default: ()=>({}),
+      type: Number,
+      default: null,
     }
   },
   data: () => ({
@@ -37,7 +37,10 @@ export default {
     },
     cityIdFetchUpdate(value) {
       console.log("props", value)
-      this.btnActive = value.id;
+      if(value == null) {
+        return
+      }
+      this.btnActive = value;
     }
   },
   watch: {
