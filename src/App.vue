@@ -36,10 +36,13 @@ import CityInput from "./components/CityInput.vue";
           this.currentCity = cityData.name;
 
           this.citySearchId = { id: cityData.id, timestamp: new Date() };
-          console.log("app", cityData.id)
+          // console.log("app", cityData.id)
 
           let weatherData = await this.getCityWeather(cityData.latitude, cityData.longitude);
           this.weatherDataCity = weatherData;
+
+          this.setInLocalStorage( { ...weatherData, name: this.currentCity} );
+
           this.isLoading = weatherData ? false : true;
         } catch(err) {
           console.log(err);
@@ -64,6 +67,9 @@ import CityInput from "./components/CityInput.vue";
 
           let weatherData = await this.getCityWeather(cityData.lat, cityData.lon);
           this.weatherDataCity = weatherData;
+
+          this.setInLocalStorage({ ...weatherData, name: this.currentCity} );
+
           this.isLoading = weatherData ? false : true;
         } catch(err) {
           console.log(err);
@@ -80,7 +86,20 @@ import CityInput from "./components/CityInput.vue";
           console.log(err);
         }
       },
+      setInLocalStorage(data) {
+        localStorage.setItem("lastSearchCityWeather", JSON.stringify(data));
+      },
+
     },
+    mounted(){
+        console.log("hi");
+        let dataWeatherLS = localStorage.getItem("lastSearchCityWeather");
+        if(dataWeatherLS) {
+          let data = JSON.parse(dataWeatherLS)
+          this.weatherDataCity = data;
+          this.currentCity = data.name;
+        }
+      },
   }
 </script>
 
@@ -95,4 +114,3 @@ import CityInput from "./components/CityInput.vue";
   margin: 60px auto 0 auto;
 }
 </style>
-
