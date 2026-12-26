@@ -8,17 +8,26 @@
           <th
             v-for="(value, name, index) in tableStruct"
             :key="index">
-              {{ value }}
+              {{ value[0] }}
             </th>
         </tr>
       </thead>
       <tbody>
-        <td
+        <template v-for="(value, name, index) in tableStruct" :key="index">
+          <td :class="loaderClass" v-if="name !== 'weather_code'">
+            {{ weatherData.current?.[name]}}{{ value[1] }}
+          </td>
+          <td :class="loaderClass" v-else>
+            <img :src="weatherIcon"/>
+          </td>
+        </template>
+        <!-- <td
           :class="loaderClass"
           v-for="(value, name, index) in tableStruct"
           :key="index">
-            {{ weatherData.current?.[name] }}
-          </td>
+            {{ weatherData.current?.[name]}}{{ value[1] }}
+            <img v-if="name == 'weather_code'" :src="weatherIcon"/>
+        </td> -->
       </tbody>
   </table>
   </div>
@@ -43,16 +52,20 @@ export default {
   },
   data: () => ({
     tableStruct: {
-      temperature_2m: "температура",
-      apparent_temperature: "ощущается",
-      relative_humidity_2m: "влажность",
-      wind_speed_10m: "ветер",
-      weather_code: "иконка",
-    }
+      temperature_2m: [ "температура", "°C" ],
+      apparent_temperature: [ "ощущается", "°C" ],
+      relative_humidity_2m: [ "влажность", "%"],
+      wind_speed_10m: [ "ветер", "м/с" ],
+      weather_code: [ "иконка", "" ],
+    },
+
   }),
   computed: {
     loaderClass() {
       return this.isLoading ? "preloader-data": "";
+    },
+    weatherIcon() {
+      return !this.isLoading ?`/src/assets/weather/${this.weatherData.current?.weather_code}.png` : ""
     },
   },
 }
@@ -92,6 +105,7 @@ th, td {
 .preloader-data {
  animation: colorShift 3s infinite linear;
 }
+img {
+  height: 100%;
+}
 </style>
-
-<!-- температуру, ощущаемую температуру, влажность, ветер и иконку -->

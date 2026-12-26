@@ -3,23 +3,39 @@ let baseUrlCity = import.meta.env.VITE_APP_API_URL_CITY;
 
 let baseUrlWeather = import.meta.env.VITE_APP_API_URL_WEATHER;
 
-const slowdown = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+// const slowdown = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+// let errors = [];
 
 // https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=5&language=ru&format=json
 
 async function fetchCity(city) {
   try{
     let response = await fetch(`${baseUrlCity}?name=${city}&count=5&language=ru&format=json`);
-    if(response.status !== 200) {
-      throw new Error(response.statusText);
+    let data = await response.json();
+    console.log(data)
+
+    if(data.results == undefined){
+      throw new Error("Город не найден");
     }
 
-    let data = await response.json();
     return data.results[0]
 
-  } catch(err) {
-    console.log(err);
-  }
+    } catch(err) {
+
+      if(err.name == 'AbortError') {
+      console.log('запрос отменен');
+      return null;
+      }
+
+      if(err.name == 'TypeError') {
+        console.log('Нет сети');
+        return { err: 'offline', message: 'Нет сети' };
+      }
+
+
+      return { err: 'city', message: err.message }
+    }
 }
 
 let abortController
@@ -39,23 +55,31 @@ async function fetchWeather(lat, lon) {
 
     // await slowdown(2000);
     let response = await fetch(`${baseUrlWeather}?latitude=${String(lat)}&longitude=${String(lon)}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`, { signal })
-    // console.log("weatherApi", response);
+    console.log("weatherApi", response.ok);
 
     abort = false;
 
-    if(response.status !== 200) {
-      throw new Error(response.statusText);
+    if(!response.ok) {
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
     };
 
     let data = await response.json();
-    // console.log("weatherApi", data);
+    console.log("weatherApi", data);
     return data;
 
   } catch (err) {
-    console.log(err);
-  } finally {
+    // debugger;
+    console.log(err.name)
+    if(err.name == 'AbortError') {
+      console.log('запрос отменен');
+      return null;
+    }
 
+    if(err.name == 'TypeError') {
+      console.log('Нет сети');
+      return { err: 'offline', message: 'Нет сети' };
+    }
   }
 }
 
-export { fetchWeather, fetchCity };
+export { fetchWeather, fetchCity};
