@@ -1,14 +1,23 @@
 <template>
   <div id="app">
     <CityInput @onGetSearchCity="onGetSearchCityInApp" />
-    <CityChips :cities="cities" :cityIdFetch="citySearchId" @onGetCityDataWeather="onGetCityDataWeatherInApp" />
-    <WeatherCard :currentCityCard="currentCity" :weatherData="weatherDataCity" :isLoading="isLoading" />
-    <div class="notify-wrap" v-if="isNotify">
-      <div class="notify-container">
-        <div class="message-err">{{ messageError }}</div>
-        <button class="btn" @click="eventNotify">{{ btnTxt }}</button>
-      </div>
-    </div>
+    <CityChips
+      :cities="cities"
+      :cityIdFetch="citySearchId"
+      @onGetCityDataWeather="onGetCityDataWeatherInApp"
+    />
+    <WeatherCard
+      :currentCityCard="currentCity"
+      :weatherData="weatherDataCity"
+      :isLoading="isLoading"
+    />
+    <StateMessage
+      :isNotifyApp="isNotify"
+      :errorFetchCity
+      :messageError
+      @eventClickOnMessage="onEventClickOnMessage"
+    />
+    {{ isNotify }}
   </div>
 </template>
 
@@ -18,12 +27,14 @@ import { fetchWeather, fetchCity} from './services/weatherApi.js';
 import CityChips from "./components/CityChips.vue";
 import WeatherCard from "./components/WeatherCard.vue";
 import CityInput from "./components/CityInput.vue";
+import StateMessage from "./components/StateMessage.vue";
   export default {
     name: "App",
     components: {
       CityChips,
       WeatherCard,
       CityInput,
+      StateMessage,
     },
     data: () => ({
       cities: cities,
@@ -35,17 +46,12 @@ import CityInput from "./components/CityInput.vue";
       messageError: "",
       errorFetchCity: false,
     }),
-    computed: {
-      btnTxt() {
-        return this.errorFetchCity ? "Закрыть" : "Повторить";
-      },
-      eventNotify() {
-        return this.errorFetchCity ? this.closeNotify : this.repeatFetch
-      },
-    },
     methods: {
       async onGetSearchCityInApp(city) {
         try{
+
+          this.isNotify = false;
+
           this.currentCity = city;
           this.isLoading = true;
           this.weatherDataCity = {};
@@ -55,8 +61,6 @@ import CityInput from "./components/CityInput.vue";
             this.dataError(cityData);
             return;
           };
-
-          // this.currentCity = cityData.name;
           this.citySearchId = cityData.id;
 
           let weatherData = await this.getCityWeather(cityData.latitude, cityData.longitude);
@@ -79,7 +83,6 @@ import CityInput from "./components/CityInput.vue";
           return cityData;
         } catch(err) {
           console.log("errAPI", err);
-          // устанавливать параметр ошибки в true, чтоб появлялось окно сообщения
         }
       },
       async onGetCityDataWeatherInApp(cityData) {
@@ -117,14 +120,6 @@ import CityInput from "./components/CityInput.vue";
       setInLocalStorage(data) {
         localStorage.setItem("lastSearchCityWeather", JSON.stringify(data));
       },
-      closeNotify() {
-        this.isNotify = false;
-        this.errorFetchCity = false;
-      },
-      repeatFetch() {
-        this.isNotify = false;
-        this.onGetSearchCityInApp(this.currentCity);
-      },
       dataError(err) {
         this.isLoading = false;
         this.messageError = err.message;
@@ -133,6 +128,16 @@ import CityInput from "./components/CityInput.vue";
           this.citySearchId = 11111111
           this.errorFetchCity = true;
         }
+      },
+      onEventClickOnMessage(repeat) {
+        if(repeat){
+          console.log('repeat')
+          this.errorFetchCity = false;
+          this.onGetSearchCityInApp(this.currentCity);
+          return
+        }
+        console.log('close')
+        this.errorFetchCity = false;
       },
     },
     mounted(){

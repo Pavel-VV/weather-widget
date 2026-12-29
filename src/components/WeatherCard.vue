@@ -21,13 +21,6 @@
             <img :src="weatherIcon"/>
           </td>
         </template>
-        <!-- <td
-          :class="loaderClass"
-          v-for="(value, name, index) in tableStruct"
-          :key="index">
-            {{ weatherData.current?.[name]}}{{ value[1] }}
-            <img v-if="name == 'weather_code'" :src="weatherIcon"/>
-        </td> -->
       </tbody>
   </table>
   </div>
